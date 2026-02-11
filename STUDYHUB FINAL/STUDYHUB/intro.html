@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>StudyHub - Intro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0a2e 100%);
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+    }
+
+    .intro-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      position: relative;
+    }
+
+    /* Particle system background */
+    .particles-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, #00d4ff, #0099ff);
+      border-radius: 50%;
+      filter: blur(1px);
+      box-shadow: 0 0 20px #00d4ff, inset 0 0 10px rgba(0, 212, 255, 0.5);
+    }
+
+    /* Main content wrapper */
+    .intro-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      animation: contentFadeOut 1s ease-in 4s forwards;
+    }
+
+    /* Title styles */
+    .title-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    .studyhub-title {
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #00d4ff, #00f0ff, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 40px rgba(0, 153, 255, 0.3));
+      animation: titleReveal 2s ease-out 0.5s both, titleGlow 2s ease-in-out 0.5s infinite;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    @keyframes titleReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(30px);
+        filter: blur(10px) drop-shadow(0 0 0px rgba(0, 212, 255, 0));
+      }
+      50% {
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4));
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 40px rgba(0, 153, 255, 0.3));
+      }
+    }
+
+    @keyframes titleGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 153, 255, 0.3);
+        filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 40px rgba(0, 153, 255, 0.3));
+      }
+      50% {
+        text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 40px rgba(0, 153, 255, 0.5);
+        filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.8)) drop-shadow(0 0 60px rgba(0, 153, 255, 0.5));
+      }
+    }
+
+    /* Shine effect across text */
+    .shine-effect {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shine 3s ease-in-out 1.5s;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% {
+        left: -100%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 18px;
+      color: #a0c4ff;
+      letter-spacing: 1.5px;
+      font-weight: 300;
+      opacity: 0;
+      animation: subtitleReveal 1.5s ease-out 2s both;
+      text-transform: uppercase;
+      margin-top: 20px;
+    }
+
+    @keyframes subtitleReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 0.9;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating accent lines */
+    .accent-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+      box-shadow: 0 0 15px #00d4ff;
+    }
+
+    .line-top {
+      width: 150px;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: lineFloat 3s ease-in-out 0.5s infinite;
+    }
+
+    .line-bottom {
+      width: 150px;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: lineFloat 3s ease-in-out 0.8s infinite reverse;
+    }
+
+    @keyframes lineFloat {
+      0%, 100% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    /* Background glow orbs */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.3;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #00d4ff, transparent);
+      top: -100px;
+      left: 10%;
+      animation: orbFloat 8s ease-in-out 0s infinite;
+    }
+
+    .orb-2 {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, #0099ff, transparent);
+      bottom: -80px;
+      right: 15%;
+      animation: orbFloat 10s ease-in-out 2s infinite reverse;
+    }
+
+    .orb-3 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, #00d4ff, transparent);
+      top: 20%;
+      right: 5%;
+      animation: orbFloat 12s ease-in-out 4s infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+      33% {
+        transform: translate(30px, -30px);
+      }
+      66% {
+        transform: translate(-30px, 30px);
+      }
+    }
+
+    /* Fade out transition */
+    @keyframes contentFadeOut {
+      0% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    /* Progress bar */
+    .progress-bar-wrapper {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 2px;
+      background: rgba(0, 212, 255, 0.2);
+      border-radius: 10px;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00d4ff, #0099ff);
+      border-radius: 10px;
+      animation: progress 4s ease-in-out forwards;
+      box-shadow: 0 0 10px #00d4ff;
+    }
+
+    @keyframes progress {
+      0% {
+        width: 0%;
+      }
+      100% {
+        width: 100%;
+      }
+    }
+
+    /* Loading text */
+    .loading-text {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #00d4ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      opacity: 0.6;
+      animation: contentFadeOut 1s ease-in 4s forwards;
+      z-index: 10;
+    }
+
+    .dot {
+      display: inline-block;
+      animation: blink 1.5s infinite;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+      0%, 20%, 100% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .studyhub-title {
+        font-size: 48px;
+        letter-spacing: 2px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+
+      .line-top, .line-bottom {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-container">
+    <!-- Floating orbs background -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Particle system -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <!-- Main content -->
+    <div class="intro-content">
+      <!-- Accent lines -->
+      <div class="accent-line line-top"></div>
+
+      <!-- Title with shine effect -->
+      <div class="title-wrapper">
+        <h1 class="studyhub-title">StudyHub</h1>
+        <div class="shine-effect"></div>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="subtitle">Learn • Grow • Excel</p>
+
+      <!-- Accent lines -->
+      <div class="accent-line line-bottom"></div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar-wrapper">
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- Loading text -->
+    <div class="loading-text">
+      INITIALIZING<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+    </div>
+  </div>
+
+  <script>
+    // Particle system
+    const particlesBg = document.getElementById('particlesBg');
+    const particleCount = 80;
+
+    // Create particles
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+
+      // Random size
+      const size = Math.random() * 3 + 1;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+
+      // Random position
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+      particle.style.left = startX + 'px';
+      particle.style.top = startY + 'px';
+
+      // Animation delay
+      const delay = Math.random() * 1.5;
+      const duration = Math.random() * 1.5 + 2;
+
+      // Animate particle towards center
+      particle.style.animation = `particleMove ${duration}s ease-in-out ${delay}s forwards`;
+
+      particlesBg.appendChild(particle);
+    }
+
+    // Add CSS animation for particle movement
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes particleMove {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) scale(1);
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(
+            calc(50vw - var(--start-x, 0px)),
+            calc(50vh - var(--start-y, 0px))
+          ) scale(0);
+          filter: drop-shadow(0 0 20px #00d4ff);
+        }
+      }
+
+      .particle {
+        --start-x: ${window.innerWidth / 2}px;
+        --start-y: ${window.innerHeight / 2}px;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Redirect to main site after intro
+    setTimeout(() => {
+      // Fade to black transition
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        opacity: 0;
+        z-index: 999;
+        animation: fadeToBlack 1s ease-in-out forwards;
+      `;
+
+      const fadeStyle = document.createElement('style');
+      fadeStyle.innerHTML = `
+        @keyframes fadeToBlack {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+      `;
+      document.head.appendChild(fadeStyle);
+      document.body.appendChild(overlay);
+
+      // Redirect after fade completes
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    }, 5000); // 5 seconds total (4s fade out + 1s transition)
+  </script>
+</body>
+</html>

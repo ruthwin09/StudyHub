@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .quiz-content { max-width: 800px; margin: 0 auto; }
+        .quiz-question { margin-bottom: 20px; border: 1px solid #ddd; padding: 15px; border-radius: 8px; }
+        .option-item { margin: 10px 0; }
+        .quiz-submit-btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="quiz-content" id="quizContent">
+        <div class="quiz-intro">
+            <h3>Welcome to HTML & CSS Quiz!</h3>
+            <p>Test your knowledge with 15 multiple-choice questions. You have 15 minutes to complete the quiz.</p>
+            <button id="startQuizBtn" class="quiz-start-btn">Start Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        // Simplified quiz class for testing
+        class HTMLCSSQuiz {
+            constructor() {
+                this.questions = [
+                    {
+                        question: "What does HTML stand for?",
+                        options: ["A) Hyper Text Markup Language", "B) High Tech Modern Language", "C) Home Tool Markup Language", "D) Hyperlink and Text Markup Language"],
+                        correct: "A"
+                    },
+                    {
+                        question: "Which HTML tag is used to create the largest heading?",
+                        options: ["A) <heading>", "B) <h6>", "C) <h1>", "D) <head>"],
+                        correct: "C"
+                    }
+                ];
+                this.userAnswers = new Array(this.questions.length).fill(null);
+                this.initElements();
+                this.bindEvents();
+            }
+
+            initElements() {
+                this.quizContent = document.querySelector('#quizContent');
+                this.startQuizBtn = document.querySelector('#startQuizBtn');
+            }
+
+            bindEvents() {
+                if (this.startQuizBtn) {
+                    this.startQuizBtn.addEventListener('click', () => this.startQuiz());
+                }
+            }
+
+            startQuiz() {
+                console.log('Starting quiz...');
+                this.renderQuiz();
+            }
+
+            renderQuiz() {
+                let html = '';
+
+                this.questions.forEach((question, index) => {
+                    html += `
+                        <div class="quiz-question">
+                            <div class="question-text">${question.question}</div>
+                            <div class="options-list">
+                    `;
+
+                    question.options.forEach((option, optionIndex) => {
+                        const letter = String.fromCharCode(65 + optionIndex);
+                        const radioId = `q${index}_${letter}`;
+                        html += `
+                            <div class="option-item">
+                                <input type="radio" id="${radioId}" name="question${index}" value="${letter}" class="option-input">
+                                <label for="${radioId}" class="option-label">
+                                    <span class="option-letter">${letter}</span>
+                                    ${option.substring(3)}
+                                </label>
+                            </div>
+                        `;
+                    });
+
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div class="quiz-submit-container">
+                        <button id="submitQuizBtn" class="quiz-submit-btn">Submit Quiz</button>
+                    </div>
+                `;
+
+                this.quizContent.innerHTML = html;
+
+                // Attach event listeners
+                this.questions.forEach((_, index) => {
+                    const radios = this.quizContent.querySelectorAll(`input[name="question${index}"]`);
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', (e) => {
+                            this.userAnswers[index] = e.target.value;
+                            console.log('Answer selected:', index, e.target.value);
+                        });
+                    });
+                });
+
+                const submitBtn = this.quizContent.querySelector('#submitQuizBtn');
+                if (submitBtn) {
+                    submitBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.submitQuiz();
+                    });
+                }
+            }
+
+            submitQuiz() {
+                console.log('Submitting quiz...');
+                console.log('User answers:', this.userAnswers);
+
+                // Check if all questions are answered
+                const unanswered = this.userAnswers.filter(answer => answer === null).length;
+                if (unanswered > 0) {
+                    alert(`Please answer all questions. ${unanswered} remaining.`);
+                    return;
+                }
+
+                this.showResults();
+            }
+
+            showResults() {
+                const score = this.calculateScore();
+                console.log('Score:', score);
+
+                this.quizContent.innerHTML = `
+                    <div class="quiz-results">
+                        <h3>Quiz Complete!</h3>
+                        <div>You scored ${score}/${this.questions.length}</div>
+                        <button onclick="location.reload()">Restart Quiz</button>
+                    </div>
+                `;
+            }
+
+            calculateScore() {
+                let correct = 0;
+                this.questions.forEach((question, index) => {
+                    if (this.userAnswers[index] === question.correct) {
+                        correct++;
+                    }
+                });
+                return correct;
+            }
+        }
+
+        // Initialize quiz
+        const quiz = new HTMLCSSQuiz();
+    </script>
+</body>
+</html>

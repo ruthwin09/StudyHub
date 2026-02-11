@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --card-bg: #ffffff;
+      --text-main: #1E1E2A;
+      --text-muted: #6B6F82;
+      --accent-start: #7C4DFF;
+      --accent-end: #FF6EC7;
+      --accent-gradient: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      --radius-lg: 16px;
+      --shadow-light: 0 1px 3px rgba(17,17,26,.04);
+      --shadow-deep: 0 4px 14px rgba(17,17,26,.06);
+    }
+
+    body.color-blind-mode {
+      --bg: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --text-main: #000000;
+      --text-muted: #333333;
+      --accent-start: #0057D9;
+      --accent-end: #003A99;
+      --accent-gradient: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    }
+
+    * ,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-deep);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .colorblind-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 900;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-deep);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .landing-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 24px 32px;
+    }
+
+    .landing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .landing-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .landing-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .landing-nav a {
+      margin-left: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .landing-nav a:hover {
+      color: var(--text-main);
+    }
+
+    .landing-main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .landing-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .landing-hero-text h1 {
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+
+    .landing-hero-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-blob {
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      filter: blur(0.5px);
+      opacity: 0.9;
+    }
+
+    .hero-stats-card {
+      position: absolute;
+      top: 40px;
+      right: 10px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .hero-stats-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-stats-card h2 {
+      margin: 6px 0;
+      font-size: 20px;
+    }
+
+    .hero-stats-card span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .landing-hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--accent-start);
+      border-radius: 999px;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .btn-outline {
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 8px 14px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      background: #ff4d4f;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .team-section {
+      margin-top: 16px;
+    }
+
+    .team-section h2 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, translate 0.15s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .team-card.inline {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-avatar.initials {
+      font-size: 20px;
+    }
+
+    .team-role {
+      margin: 4px 0 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .team-phone {
+      font-size: 13px;
+      color: var(--accent-start);
+      text-decoration: none;
+    }
+
+    .auth-section {
+      display: flex;
+      justify-content: center;
+    }
+
+    .auth-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 0;
+      cursor: pointer;
+      font-size: 13px;
+      background: #f0f0f6;
+    }
+
+    .auth-tab.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .auth-form h3 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .dashboard-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 12px 32px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 300px;
+      gap: 16px;
+    }
+
+    .sidebar {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-deep);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-logo img {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+    }
+
+    .sidebar-logo-text {
+      font-weight: 600;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-item.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .nav-icon {
+      display: inline-flex;
+      width: 22px;
+      justify-content: center;
+    }
+
+    .sidebar-bottom {
+      margin-top: 12px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      border-radius: 999px;
+      border: none;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffeef0;
+      cursor: pointer;
+      font-size: 13px;
+      color: #b22222;
+    }
+
+    .main-content {
+      min-height: 100vh;
+    }
+
+    .main-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-bar-wrapper {
+      width: 100%;
+    }
+
+    .search-bar-wrapper input {
+      width: 100%;
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+      font-size: 13px;
+    }
+
+    .hero-card {
+      background: var(--accent-gradient);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+      color: #ffffff;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .hero-card h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .hero-card p {
+      margin: 0 0 16px;
+      font-size: 13px;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .main-blob {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 160px;
+      height: 160px;
+      opacity: 0.3;
+    }
+
+    .hero-progress {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-progress p {
+      margin: 0 0 6px;
+      font-size: 12px;
+    }
+
+    .hero-progress span {
+      font-size: 11px;
+    }
+
+    .hero-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      margin-bottom: 4px;
+      overflow: hidden;
+    }
+
+    .hero-progress-bar div {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+
+    .dash-section {
+      display: none;
+    }
+
+    .dash-section.active {
+      display: block;
+    }
+
+    .dash-section h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-light);
+    }
+
+    .continue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .continue-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-light);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .continue-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .continue-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .continue-card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(124, 77, 255, 0.08);
+      color: var(--accent-start);
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .mini-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mini-progress-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #f0f0f6;
+      overflow: hidden;
+    }
+
+    .mini-progress-bar div {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .mini-progress span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .right-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .profile-summary-card .profile-header {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .profile-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 600;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .profile-progress p {
+      margin: 8px 0 4px;
+      font-size: 12px;
+    }
+
+    .profile-progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #f0f0f6;
+      overflow: hidden;
+      margin-bottom: 2px;
+    }
+
+    .profile-progress-bar div {
+      width: 0;
+      height: 100%;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .right-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini-stat h3 {
+      margin: 4px 0 0;
+    }
+
+    .chart-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .chart-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-row span {
+      width: 48px;
+      font-size: 11px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #f0f0f6;
+      overflow: hidden;
+    }
+
+    .chart-bar div {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--accent-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .learning-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .learning-tab {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      background: #f0f0f6;
+    }
+
+    .learning-tab.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+    }
+
+    .learning-progress-wrapper {
+      margin-bottom: 10px;
+    }
+
+    .learning-progress-label {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .learning-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #0b1020;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.2), 0 0 16px rgba(255, 110, 199, 0.4);
+      overflow: hidden;
+    }
+
+    .learning-progress-bar div {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7C4DFF, #FF6EC7, #00f5ff);
+      box-shadow: 0 0 10px rgba(124, 77, 255, 0.8), 0 0 18px rgba(255, 110, 199, 0.8);
+      transition: width 0.3s ease;
+    }
+
+    .lessons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f6f7fb;
+    }
+
+    .lesson-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lesson-actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 5px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+      box-shadow: var(--shadow-light);
+    }
+
+    .learning-player {
+      margin-bottom: 8px;
+    }
+
+    .learning-player iframe {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 14px;
+      border: none;
+    }
+
+    .timetable-card {
+      overflow-x: auto;
+    }
+
+    .timetable-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .timetable-grid {
+      min-width: 640px;
+      border-collapse: collapse;
+      display: grid;
+      grid-template-columns: 80px repeat(7, 1fr);
+    }
+
+    .timetable-grid-header,
+    .timetable-cell {
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 6px;
+      font-size: 11px;
+    }
+
+    .timetable-grid-header {
+      font-weight: 500;
+      background: #f6f7fb;
+    }
+
+    .timetable-time {
+      font-weight: 500;
+    }
+
+    .timetable-slot {
+      border: 1px dashed rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+      padding: 6px;
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timetable-slot.empty {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .timetable-slot .slot-card {
+      background: rgba(124, 77, 255, 0.06);
+      border-radius: 10px;
+      padding: 4px 6px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .slot-title {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .slot-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .slot-actions {
+      font-size: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .layout-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 14px;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: #f6f7fb;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .event-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .event-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .event-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .event-actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .pdf-viewer iframe {
+      width: 100%;
+      min-height: 260px;
+      border-radius: 14px;
+      border: none;
+      background: #000000;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: #f6f7fb;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .note-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .note-actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .certificates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .certificate-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: #f6f7fb;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .certificate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .certificate-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .certificate-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .certificate-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .certificate-actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 800;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .main-footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .footer-logo-row img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .more-coming {
+      margin-top: 6px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-grid-2 .full-width {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 1199px) {
+      .dashboard-wrapper {
+        grid-template-columns: 240px minmax(0, 1fr);
+      }
+      .right-rail {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-wrapper {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+
+      .sidebar {
+        padding: 14px 10px;
+      }
+
+      .sidebar-logo-text,
+      .sidebar-section-title,
+      .nav-label,
+      .logout-btn .nav-label {
+        display: none;
+      }
+
+      .sidebar-logo {
+        justify-content: center;
+      }
+
+      .sidebar-nav {
+        align-items: center;
+      }
+
+      .nav-item {
+        justify-content: center;
+      }
+
+      .logout-btn {
+        justify-content: center;
+      }
+
+      .right-rail {
+        grid-column: 1 / -1;
+      }
+
+      .landing-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .landing-wrapper {
+        padding: 12px 14px 24px;
+      }
+
+      .landing-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .landing-hero-text h1 {
+        font-size: 26px;
+        text-align: left;
+      }
+
+      .landing-hero-visual {
+        display: none;
+      }
+
+      .dashboard-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar {
+        order: -1;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+      }
+
+      .sidebar-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+      }
+
+      .right-rail {
+        order: 2;
+      }
+
+      .layout-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-left {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <button id="colorBlindToggle" class="colorblind-toggle" title="Toggle accessibility mode">👁</button>
+
+  <div id="landing" class="landing-wrapper">
+    <header class="landing-header">
+      <div class="landing-logo">
+        <img src="https://i.postimg.cc/Z5JNnfz5/IMG-20251011-WA0027.jpg" alt="StudyHub Logo" />
+        <span>StudyHub</span>
+      </div>
+      <nav class="landing-nav">
+        <a href="#team">Team</a>
+        <a href="#authSection">Login</a>
+        <a href="#authSection">Signup</a>
+      </nav>
+    </header>
+
+    <main class="landing-main">
+      <section class="landing-hero">
+        <div class="landing-hero-text">
+          <h1>
+            UNLOCK YOUR <br />
+            CODE LEARNING <br />
+            POTENTIAL
+          </h1>
+          <p>Your centralized platform for notes, learning, and organization.</p>
+          <button id="getStartedBtn" class="btn-primary">Get Started</button>
+        </div>
+        <div class="landing-hero-visual">
+          <div class="hero-blob"></div>
+          <div class="hero-stats-card">
+            <p>Live Learners</p>
+            <h2>1,240+</h2>
+            <span>Across HTML, C, C++, Java, Python</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="team" class="team-section">
+        <h2>Meet the Team</h2>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">
+              <img src="https://i.postimg.cc/44rMDckr/IMG-20251011-WA0026.jpg" alt="Ruthwin" />
+            </div>
+            <h3>Ruthwin</h3>
+            <p class="team-role">Team Lead</p>
+            <a href="tel:9845240522" class="team-phone">9845240522</a>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar initials">S</div>
+            <h3>Satwik</h3>
+            <p class="team-role">Developer</p>
+            <a href="tel:6362667261" class="team-phone">6362667261</a>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar initials">PC</div>
+            <h3>Pavan Chand</h3>
+            <p class="team-role">Developer</p>
+            <a href="tel:7892956091" class="team-phone">7892956091</a>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar initials">F</div>
+            <h3>Faizan</h3>
+            <p class="team-role">UI/UX Designer</p>
+            <a href="tel:9606414263" class="team-phone">9606414263</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="authSection" class="auth-section">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="loginTab" class="auth-tab active">Login</button>
+            <button id="signupTab" class="auth-tab">Signup</button>
+          </div>
+          <div id="loginFormWrapper" class="auth-form active">
+            <h3>Welcome back to StudyHub</h3>
+            <p class="muted small">
+              Demo user → Phone: <strong>9999999999</strong> | Password: <strong>demo123</strong>
+            </p>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginPhone">Phone Number</label>
+                <input type="tel" id="loginPhone" required />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required />
+              </div>
+              <button type="submit" class="btn-primary full-width">Login</button>
+            </form>
+          </div>
+
+          <div id="signupFormWrapper" class="auth-form">
+            <h3>Create your StudyHub account</h3>
+            <form id="signupForm">
+              <div class="form-group">
+                <label for="signupEmail">Gmail</label>
+                <input type="email" id="signupEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="signupPhone">Phone Number</label>
+                <input type="tel" id="signupPhone" required />
+              </div>
+              <div class="form-group">
+                <label for="signupPassword">Password (min 8 characters)</label>
+                <input type="password" id="signupPassword" minlength="8" required />
+              </div>
+              <button type="submit" class="btn-primary full-width">Signup</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-logo-row">
+        <img src="https://i.postimg.cc/Z5JNnfz5/IMG-20251011-WA0027.jpg" alt="StudyHub Logo" />
+        <span>© 2025 StudyHub — Built by Students</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="dashboard" class="dashboard-wrapper hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-logo">
+          <img src="https://i.postimg.cc/Z5JNnfz5/IMG-20251011-WA0027.jpg" alt="StudyHub Logo" />
+          <span class="sidebar-logo-text">StudyHub</span>
+        </div>
+
+        <div class="sidebar-section-title">Dashboard</div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-section="overview">
+            <span class="nav-icon">🏠</span><span class="nav-label">Overview</span>
+          </button>
+          <button class="nav-item" data-section="profile">
+            <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+          </button>
+          <button class="nav-item" data-section="learning">
+            <span class="nav-icon">📚</span><span class="nav-label">Learning</span>
+          </button>
+          <button class="nav-item" data-section="timetable">
+            <span class="nav-icon">📅</span><span class="nav-label">Timetable</span>
+          </button>
+          <button class="nav-item" data-section="events">
+            <span class="nav-icon">🎉</span><span class="nav-label">Events</span>
+          </button>
+          <button class="nav-item" data-section="notes">
+            <span class="nav-icon">📝</span><span class="nav-label">Notes</span>
+          </button>
+          <button class="nav-item" data-section="help">
+            <span class="nav-icon">❓</span><span class="nav-label">Help</span>
+          </button>
+          <button class="nav-item" data-section="certificates">
+            <span class="nav-icon">🎓</span><span class="nav-label">Certificates</span>
+          </button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <button id="logoutBtn" class="logout-btn">
+          <span class="nav-icon">🚪</span><span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="main-inner">
+        <div class="search-bar-wrapper">
+          <input type="text" id="globalSearch" placeholder="Search courses, notes, events..." />
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-left">
+            <h1>Sharpen Your Skills with StudyHub</h1>
+            <p>Track your learning, manage your timetable, and keep your notes organized in one place.</p>
+            <button id="heroStartLearning" class="btn-secondary">Start Learning</button>
+          </div>
+          <div class="hero-right">
+            <div class="hero-blob main-blob"></div>
+            <div class="hero-progress">
+              <p>Overall Progress</p>
+              <div class="hero-progress-bar">
+                <div id="overallProgressFill"></div>
+              </div>
+              <span id="overallProgressText">0% completed</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-overview" class="dash-section active">
+          <h2>Continue Learning</h2>
+          <div class="continue-grid">
+            <div class="continue-card" data-subject="HTML">
+              <h3>HTML Essentials</h3>
+              <p>Build the structure of the web with semantic HTML.</p>
+              <div class="pill">HTML</div>
+              <div class="mini-progress">
+                <div class="mini-progress-bar">
+                  <div id="miniProgressHTML"></div>
+                </div>
+                <span id="miniProgressHTMLText">0% Complete</span>
+              </div>
+            </div>
+            <div class="continue-card" data-subject="C">
+              <h3>C Foundations</h3>
+              <p>Understand core programming concepts with C.</p>
+              <div class="pill">C</div>
+              <div class="mini-progress">
+                <div class="mini-progress-bar">
+                  <div id="miniProgressC"></div>
+                </div>
+                <span id="miniProgressCText">0% Complete</span>
+              </div>
+            </div>
+            <div class="continue-card" data-subject="Python">
+              <h3>Python Basics</h3>
+              <p>Write clean, readable code for any domain.</p>
+              <div class="pill">Python</div>
+              <div class="mini-progress">
+                <div class="mini-progress-bar">
+                  <div id="miniProgressPython"></div>
+                </div>
+                <span id="miniProgressPythonText">0% Complete</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-profile" class="dash-section">
+          <h2>Profile</h2>
+          <form id="profileForm" class="card form-card">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName" />
+              </div>
+              <div class="form-group">
+                <label for="profilePhone">Phone</label>
+                <input type="tel" id="profilePhone" readonly />
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Gmail</label>
+                <input type="email" id="profileEmail" />
+              </div>
+              <div class="form-group">
+                <label for="profileCollege">College</label>
+                <input type="text" id="profileCollege" />
+              </div>
+              <div class="form-group">
+                <label for="profileCourse">Course</label>
+                <input type="text" id="profileCourse" />
+              </div>
+              <div class="form-group">
+                <label for="profileAvatar">Profile Picture</label>
+                <input type="file" id="profileAvatar" accept="image/*" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Save Profile</button>
+          </form>
+        </section>
+
+        <section id="section-learning" class="dash-section">
+          <h2>Learning</h2>
+          <div class="card">
+            <div class="learning-tabs">
+              <button class="learning-tab active" data-subject="HTML">HTML</button>
+              <button class="learning-tab" data-subject="C">C</button>
+              <button class="learning-tab" data-subject="C++">C++</button>
+              <button class="learning-tab" data-subject="Java">Java</button>
+              <button class="learning-tab" data-subject="Python">Python</button>
+            </div>
+            <div class="learning-progress-wrapper">
+              <div class="learning-progress-label">
+                <span id="learningSubjectLabel">HTML</span> Progress
+              </div>
+              <div class="learning-progress-bar neon">
+                <div id="learningProgressFill"></div>
+              </div>
+            </div>
+            <div id="lessonsList" class="lessons-list"></div>
+            <div class="learning-player">
+              <iframe
+                id="youtubePlayer"
+                src=""
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="center muted more-coming">📺 More videos coming soon…</p>
+          </div>
+        </section>
+
+        <section id="section-timetable" class="dash-section">
+          <h2>Weekly Schedule</h2>
+          <div class="card timetable-card">
+            <div class="timetable-header">
+              <span>Click a cell to add or edit a class.</span>
+              <div class="timetable-actions">
+                <button id="timetableSave" class="btn-primary btn-sm">Save</button>
+                <button id="timetableCancel" class="btn-outline btn-sm">Cancel</button>
+              </div>
+            </div>
+            <div id="timetableGrid" class="timetable-grid"></div>
+          </div>
+        </section>
+
+        <section id="section-events" class="dash-section">
+          <h2>Events</h2>
+          <div class="layout-split">
+            <form id="eventsForm" class="card form-card">
+              <h3>Create Event</h3>
+              <div class="form-group">
+                <label for="eventName">Event Name</label>
+                <input type="text" id="eventName" required />
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Date</label>
+                <input type="date" id="eventDate" required />
+              </div>
+              <div class="form-group">
+                <label for="eventTime">Time</label>
+                <input type="time" id="eventTime" required />
+              </div>
+              <div class="form-group">
+                <label for="eventDescription">Description</label>
+                <textarea id="eventDescription" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width">Add / Update Event</button>
+              <input type="hidden" id="eventEditIndex" />
+            </form>
+
+            <div class="card">
+              <h3>Upcoming Events</h3>
+              <div id="eventsList" class="events-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-notes" class="dash-section">
+          <h2>Notes</h2>
+          <div class="card notes-card">
+            <h3>WDP Default Resource</h3>
+            <p class="muted small">
+              Embedded viewer for CHAPTER 1 WDP.pdf (replace src with actual file when available).
+            </p>
+            <div class="pdf-viewer">
+              <iframe
+                src="about:blank"
+                title="WDP PDF placeholder"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="card notes-card">
+            <h3>Upload Notes</h3>
+            <form id="notesForm" class="form-grid-2">
+              <div class="form-group">
+                <label for="noteTitle">Title</label>
+                <input type="text" id="noteTitle" required />
+              </div>
+              <div class="form-group">
+                <label for="noteFile">PDF Note (optional)</label>
+                <input type="file" id="noteFile" accept="application/pdf" />
+              </div>
+              <div class="form-group full-width">
+                <label for="noteContent">Text Note (optional)</label>
+                <textarea id="noteContent" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn-primary full-width">Save Note</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Your Notes</h3>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+        </section>
+
+        <section id="section-help" class="dash-section">
+          <h2>Help & Support</h2>
+          <div class="card help-card">
+            <p class="muted">
+              Reach out to the StudyHub team for support, feedback, or collaboration.
+            </p>
+            <div class="team-grid compact">
+              <div class="team-card inline">
+                <h3>Ruthwin</h3>
+                <p class="team-role">Team Lead</p>
+                <a href="tel:9845240522" class="team-phone">9845240522</a>
+              </div>
+              <div class="team-card inline">
+                <h3>Satwik</h3>
+                <p class="team-role">Developer</p>
+                <a href="tel:6362667261" class="team-phone">6362667261</a>
+              </div>
+              <div class="team-card inline">
+                <h3>Pavan Chand</h3>
+                <p class="team-role">Developer</p>
+                <a href="tel:7892956091" class="team-phone">7892956091</a>
+              </div>
+              <div class="team-card inline">
+                <h3>Faizan</h3>
+                <p class="team-role">UI/UX Designer</p>
+                <a href="tel:9606414263" class="team-phone">9606414263</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-certificates" class="dash-section">
+          <h2>Certificates</h2>
+          <div class="card">
+            <form id="certificatesForm" class="form-grid-2">
+              <div class="form-group">
+                <label for="certificateName">Certificate Name</label>
+                <input type="text" id="certificateName" required />
+              </div>
+              <div class="form-group">
+                <label for="certificateFile">Upload File</label>
+                <input
+                  type="file"
+                  id="certificateFile"
+                  accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn-primary full-width">Upload Certificate</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Your Certificates</h3>
+            <div id="certificatesList" class="certificates-list"></div>
+          </div>
+        </section>
+
+        <footer class="main-footer">
+          <div class="footer-logo-row">
+            <img src="https://i.postimg.cc/Z5JNnfz5/IMG-20251011-WA0027.jpg" alt="StudyHub Logo" />
+            <span>© 2025 StudyHub — Built by Students</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="right-rail">
+      <div class="card profile-summary-card">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatarDisplay">S</div>
+          <div>
+            <p class="muted small">Good Morning,</p>
+            <h3 id="profileNameDisplay">Student</h3>
+            <p class="muted small" id="profileRoleDisplay">Learner</p>
+          </div>
+        </div>
+        <div class="profile-progress">
+          <p>Learning Progress</p>
+          <div class="profile-progress-bar">
+            <div id="profileProgressFill"></div>
+          </div>
+          <span id="profileProgressText" class="muted small">0% overall</span>
+        </div>
+      </div>
+
+      <div class="right-mini-grid">
+        <div class="card mini-stat">
+          <p class="muted small">Completed Lessons</p>
+          <h3 id="statCompletedLessons">0</h3>
+        </div>
+        <div class="card mini-stat">
+          <p class="muted small">Certificates</p>
+          <h3 id="statCertificates">0</h3>
+        </div>
+        <div class="card mini-stat">
+          <p class="muted small">Upcoming Events</p>
+          <h3 id="statUpcomingEvents">0</h3>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Weekly Focus</h3>
+        <div class="chart-bars">
+          <div class="chart-row">
+            <span>HTML</span>
+            <div class="chart-bar">
+              <div id="chartHTML"></div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <span>C</span>
+            <div class="chart-bar">
+              <div id="chartC"></div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <span>C++</span>
+            <div class="chart-bar">
+              <div id="chartCPP"></div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <span>Java</span>
+            <div class="chart-bar">
+              <div id="chartJava"></div>
+            </div>
+          </div>
+          <div class="chart-row">
+            <span>Python</span>
+            <div class="chart-bar">
+              <div id="chartPython"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card help-mini-card">
+        <h3>Need Help?</h3>
+        <p class="muted small">Contact the StudyHub team anytime from the Help section.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="timetableModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Edit Slot</h3>
+      <form id="timetableModalForm">
+        <div class="form-group">
+          <label for="timetableSubject">Subject</label>
+          <input type="text" id="timetableSubject" required />
+        </div>
+        <div class="form-group">
+          <label for="timetableDescription">Description</label>
+          <textarea id="timetableDescription" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary btn-sm">Save</button>
+          <button type="button" id="timetableDelete" class="btn-danger btn-sm">Delete</button>
+          <button type="button" id="timetableClose" class="btn-outline btn-sm">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const LANDING = document.getElementById('landing');
+    const DASHBOARD = document.getElementById('dashboard');
+
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const loginFormWrapper = document.getElementById('loginFormWrapper');
+    const signupFormWrapper = document.getElementById('signupFormWrapper');
+
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+
+    const getStartedBtn = document.getElementById('getStartedBtn');
+    const heroStartLearning = document.getElementById('heroStartLearning');
+
+    const toastEl = document.getElementById('toast');
+    const colorBlindToggle = document.getElementById('colorBlindToggle');
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    const sections = {
+      overview: document.getElementById('section-overview'),
+      profile: document.getElementById('section-profile'),
+      learning: document.getElementById('section-learning'),
+      timetable: document.getElementById('section-timetable'),
+      events: document.getElementById('section-events'),
+      notes: document.getElementById('section-notes'),
+      help: document.getElementById('section-help'),
+      certificates: document.getElementById('section-certificates')
+    };
+
+    const profileForm = document.getElementById('profileForm');
+    const profileNameInput = document.getElementById('profileName');
+    const profilePhoneInput = document.getElementById('profilePhone');
+    const profileEmailInput = document.getElementById('profileEmail');
+    const profileCollegeInput = document.getElementById('profileCollege');
+    const profileCourseInput = document.getElementById('profileCourse');
+    const profileAvatarInput = document.getElementById('profileAvatar');
+    const profileAvatarDisplay = document.getElementById('profileAvatarDisplay');
+    const profileNameDisplay = document.getElementById('profileNameDisplay');
+    const profileRoleDisplay = document.getElementById('profileRoleDisplay');
+
+    const learningTabs = document.querySelectorAll('.learning-tab');
+    const learningSubjectLabel = document.getElementById('learningSubjectLabel');
+    const learningProgressFill = document.getElementById('learningProgressFill');
+    const lessonsList = document.getElementById('lessonsList');
+    const youtubePlayer = document.getElementById('youtubePlayer');
+
+    const timetableGrid = document.getElementById('timetableGrid');
+    const timetableSaveBtn = document.getElementById('timetableSave');
+    const timetableCancelBtn = document.getElementById('timetableCancel');
+    const timetableModal = document.getElementById('timetableModal');
+    const timetableModalForm = document.getElementById('timetableModalForm');
+    const timetableSubjectInput = document.getElementById('timetableSubject');
+    const timetableDescriptionInput = document.getElementById('timetableDescription');
+    const timetableDeleteBtn = document.getElementById('timetableDelete');
+    const timetableCloseBtn = document.getElementById('timetableClose');
+
+    const eventsForm = document.getElementById('eventsForm');
+    const eventNameInput = document.getElementById('eventName');
+    const eventDateInput = document.getElementById('eventDate');
+    const eventTimeInput = document.getElementById('eventTime');
+    const eventDescriptionInput = document.getElementById('eventDescription');
+    const eventEditIndexInput = document.getElementById('eventEditIndex');
+    const eventsList = document.getElementById('eventsList');
+
+    const notesForm = document.getElementById('notesForm');
+    const noteTitleInput = document.getElementById('noteTitle');
+    const noteFileInput = document.getElementById('noteFile');
+    const noteContentInput = document.getElementById('noteContent');
+    const notesList = document.getElementById('notesList');
+
+    const certificatesForm = document.getElementById('certificatesForm');
+    const certificateNameInput = document.getElementById('certificateName');
+    const certificateFileInput = document.getElementById('certificateFile');
+    const certificatesList = document.getElementById('certificatesList');
+
+    const statCompletedLessons = document.getElementById('statCompletedLessons');
+    const statCertificates = document.getElementById('statCertificates');
+    const statUpcomingEvents = document.getElementById('statUpcomingEvents');
+
+    const overallProgressFill = document.getElementById('overallProgressFill');
+    const overallProgressText = document.getElementById('overallProgressText');
+    const profileProgressFill = document.getElementById('profileProgressFill');
+    const profileProgressText = document.getElementById('profileProgressText');
+
+    const chartHTML = document.getElementById('chartHTML');
+    const chartC = document.getElementById('chartC');
+    const chartCPP = document.getElementById('chartCPP');
+    const chartJava = document.getElementById('chartJava');
+    const chartPython = document.getElementById('chartPython');
+
+    const miniProgressHTML = document.getElementById('miniProgressHTML');
+    const miniProgressHTMLText = document.getElementById('miniProgressHTMLText');
+    const miniProgressC = document.getElementById('miniProgressC');
+    const miniProgressCText = document.getElementById('miniProgressCText');
+    const miniProgressPython = document.getElementById('miniProgressPython');
+    const miniProgressPythonText = document.getElementById('miniProgressPythonText');
+    const continueCards = document.querySelectorAll('.continue-card');
+
+    const globalSearchInput = document.getElementById('globalSearch');
+
+    const STORAGE_KEY = 'studyhub_data_v1';
+
+    const SUBJECTS = ['HTML', 'C', 'C++', 'Java', 'Python'];
+
+    const DEFAULT_LESSONS = {
+      HTML: [
+        {
+          id: 'html1',
+          title: 'HTML Full Course',
+          url: 'https://www.youtube.com/embed/k2DSi1zGEc8?si=YPsrCQcoyQNCT-81',
+          completed: false
+        }
+      ],
+      C: [
+        {
+          id: 'c1',
+          title: 'C Programming Course',
+          url: 'https://www.youtube.com/embed/aZb0iu4uGwA?si=L3lw6tV8PcjGm2fP',
+          completed: false
+        }
+      ],
+      'C++': [
+        {
+          id: 'cpp1',
+          title: 'C++ Full Course',
+          url: 'https://www.youtube.com/embed/mlIUKyZIUUU?si=-JLt6QYikdLvrHoY',
+          completed: false
+        }
+      ],
+      Java: [
+        {
+          id: 'java1',
+          title: 'Java Full Course',
+          url: 'https://www.youtube.com/embed/UmnCZ7-9yDY?si=x5oISC1ktpA0DqIh',
+          completed: false
+        }
+      ],
+      Python: [
+        {
+          id: 'py1',
+          title: 'Python Full Course',
+          url: 'https://www.youtube.com/embed/UrsmFxEIp5k?si=-4nyOzmxXXLuagqx',
+          completed: false
+        }
+      ]
+    };
+
+    let timetableBuffer = {};
+    let timetableOriginal = {};
+    let timetableActiveCell = null;
+    let currentSubject = 'HTML';
+
+    function getAppData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const initData = { users: {}, currentUserPhone: null };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initData));
+        return initData;
+      }
+      try {
+        return JSON.parse(raw);
+      } catch {
+        const safeData = { users: {}, currentUserPhone: null };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(safeData));
+        return safeData;
+      }
+    }
+
+    function setAppData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getCurrentUserPhone() {
+      const data = getAppData();
+      return data.currentUserPhone;
+    }
+
+    function setCurrentUserPhone(phone) {
+      const data = getAppData();
+      data.currentUserPhone = phone;
+      setAppData(data);
+    }
+
+    function clearCurrentUserPhone() {
+      const data = getAppData();
+      data.currentUserPhone = null;
+      setAppData(data);
+    }
+
+    function getUser(phone) {
+      const data = getAppData();
+      return data.users[phone] || null;
+    }
+
+    function saveUser(phone, user) {
+      const data = getAppData();
+      data.users[phone] = user;
+      setAppData(data);
+    }
+
+    function ensureUserStructure(phone) {
+      const data = getAppData();
+      if (!data.users[phone]) {
+        data.users[phone] = {
+          auth: {},
+          profile: {
+            name: 'Student',
+            phone,
+            email: '',
+            college: '',
+            course: '',
+            avatar: ''
+          },
+          learning: {
+            subjects: JSON.parse(JSON.stringify(DEFAULT_LESSONS))
+          },
+          timetable: {
+            slots: {}
+          },
+          events: [],
+          notes: [],
+          certificates: [],
+          settings: {
+            colorBlindMode: false
+          }
+        };
+        setAppData(data);
+      } else {
+        const user = data.users[phone];
+        if (!user.learning) {
+          user.learning = { subjects: JSON.parse(JSON.stringify(DEFAULT_LESSONS)) };
+        }
+        if (!user.timetable) {
+          user.timetable = { slots: {} };
+        }
+        if (!user.events) {
+          user.events = [];
+        }
+        if (!user.notes) {
+          user.notes = [];
+        }
+        if (!user.certificates) {
+          user.certificates = [];
+        }
+        if (!user.settings) {
+          user.settings = { colorBlindMode: false };
+        }
+        setAppData(data);
+      }
+    }
+
+    async function hashPassword(password) {
+      const enc = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest('SHA-256', enc);
+      const bytes = Array.from(new Uint8Array(digest));
+      return bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2500);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function isValidPhone(phone) {
+      return /^[0-9]{8,15}$/.test(phone);
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      const email = signupEmail.value.trim();
+      const phone = signupPhone.value.trim();
+      const password = signupPassword.value;
+
+      if (!isValidEmail(email)) {
+        showToast('Please enter a valid Gmail address.');
+        return;
+      }
+      if (!isValidPhone(phone)) {
+        showToast('Phone should be 8-15 digits.');
+        return;
+      }
+      if (password.length < 8) {
+        showToast('Password must be at least 8 characters.');
+        return;
+      }
+
+      const data = getAppData();
+      if (data.users[phone]) {
+        showToast('An account with this phone already exists.');
+        return;
+      }
+
+      ensureUserStructure(phone);
+      const user = getUser(phone);
+      user.auth.email = email;
+      user.auth.passwordHash = await hashPassword(password);
+      user.profile.email = email;
+      saveUser(phone, user);
+      setCurrentUserPhone(phone);
+      showToast('Signup successful. Welcome to StudyHub!');
+      enterDashboard();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const phone = loginPhone.value.trim();
+      const password = loginPassword.value;
+
+      if (!isValidPhone(phone)) {
+        showToast('Invalid phone number.');
+        return;
+      }
+
+      const data = getAppData();
+      if (!data.users[phone]) {
+        showToast('User not found. Please sign up.');
+        return;
+      }
+      const user = data.users[phone];
+      const hash = await hashPassword(password);
+      if (!user.auth || user.auth.passwordHash !== hash) {
+        showToast('Incorrect password.');
+        return;
+      }
+
+      setCurrentUserPhone(phone);
+      showToast('Login successful.');
+      enterDashboard();
+    }
+
+    function handleLogout() {
+      clearCurrentUserPhone();
+      showToast('Logged out.');
+      LANDING.classList.remove('hidden');
+      DASHBOARD.classList.add('hidden');
+      youtubePlayer.src = '';
+    }
+
+    function applyColorBlindModeToBody(enabled) {
+      if (enabled) {
+        document.body.classList.add('color-blind-mode');
+      } else {
+        document.body.classList.remove('color-blind-mode');
+      }
+    }
+
+    function toggleColorBlindMode() {
+      const phone = getCurrentUserPhone();
+      let user = phone ? getUser(phone) : null;
+      const enabled = !document.body.classList.contains('color-blind-mode');
+      applyColorBlindModeToBody(enabled);
+
+      if (user) {
+        user.settings.colorBlindMode = enabled;
+        saveUser(phone, user);
+      } else {
+        const data = getAppData();
+        data.settings = data.settings || {};
+        data.settings.globalColorBlindMode = enabled;
+        setAppData(data);
+      }
+
+      showToast(enabled ? 'Accessibility mode activated.' : 'Accessibility mode disabled.');
+    }
+
+    function setActiveNav(sectionKey) {
+      navItems.forEach((btn) => {
+        const sec = btn.getAttribute('data-section');
+        if (sec === sectionKey) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      Object.keys(sections).forEach((key) => {
+        if (key === sectionKey) sections[key].classList.add('active');
+        else sections[key].classList.remove('active');
+      });
+    }
+
+    function enterDashboard() {
+      LANDING.classList.add('hidden');
+      DASHBOARD.classList.remove('hidden');
+      const phone = getCurrentUserPhone();
+      if (!phone) return;
+
+      ensureUserStructure(phone);
+      const user = getUser(phone);
+      applyColorBlindModeToBody(user.settings.colorBlindMode);
+
+      loadProfile();
+      loadLearningSubject(currentSubject);
+      loadTimetable();
+      renderEvents();
+      renderNotes();
+      renderCertificates();
+      updateAllProgressAndStats();
+
+      setActiveNav('overview');
+    }
+
+    function loadProfile() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const p = user.profile;
+
+      profileNameInput.value = p.name || '';
+      profilePhoneInput.value = p.phone || phone;
+      profileEmailInput.value = p.email || '';
+      profileCollegeInput.value = p.college || '';
+      profileCourseInput.value = p.course || '';
+
+      profileNameDisplay.textContent = p.name || 'Student';
+      profileRoleDisplay.textContent = p.course || 'Learner';
+
+      if (p.avatar) {
+        profileAvatarDisplay.textContent = '';
+        profileAvatarDisplay.style.backgroundImage = `url(${p.avatar})`;
+      } else {
+        const initials = (p.name || 'Student')
+          .split(' ')
+          .map((n) => n[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        profileAvatarDisplay.style.backgroundImage = 'none';
+        profileAvatarDisplay.textContent = initials;
+      }
+    }
+
+    function handleProfileSave(e) {
+      e.preventDefault();
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+
+      user.profile.name = profileNameInput.value.trim() || 'Student';
+      user.profile.phone = phone;
+      user.profile.email = profileEmailInput.value.trim();
+      user.profile.college = profileCollegeInput.value.trim();
+      user.profile.course = profileCourseInput.value.trim();
+
+      saveUser(phone, user);
+      loadProfile();
+      showToast('Profile updated.');
+    }
+
+    function handleAvatarUpload() {
+      const file = profileAvatarInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const phone = getCurrentUserPhone();
+        const user = getUser(phone);
+        user.profile.avatar = reader.result;
+        saveUser(phone, user);
+        loadProfile();
+        showToast('Profile picture updated.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadLearningSubject(subject) {
+      currentSubject = subject;
+      learningSubjectLabel.textContent = subject;
+      learningTabs.forEach((tab) => {
+        if (tab.getAttribute('data-subject') === subject) tab.classList.add('active');
+        else tab.classList.remove('active');
+      });
+
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const lessons = user.learning.subjects[subject] || [];
+
+      lessonsList.innerHTML = '';
+      let completedCount = 0;
+      lessons.forEach((lesson) => {
+        if (lesson.completed) completedCount++;
+        const item = document.createElement('div');
+        item.className = 'lesson-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'lesson-meta';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = !!lesson.completed;
+        checkbox.addEventListener('change', () => {
+          lesson.completed = checkbox.checked;
+          saveUser(phone, user);
+          loadLearningSubject(subject);
+          updateAllProgressAndStats();
+          showToast(checkbox.checked ? 'Lesson marked complete.' : 'Lesson marked incomplete.');
+        });
+
+        const title = document.createElement('span');
+        title.textContent = lesson.title;
+
+        meta.appendChild(checkbox);
+        meta.appendChild(title);
+
+        const actions = document.createElement('div');
+        actions.className = 'lesson-actions';
+
+        const watchBtn = document.createElement('button');
+        watchBtn.textContent = 'Watch';
+        watchBtn.addEventListener('click', () => {
+          youtubePlayer.src = lesson.url;
+        });
+
+        actions.appendChild(watchBtn);
+
+        item.appendChild(meta);
+        item.appendChild(actions);
+        lessonsList.appendChild(item);
+      });
+
+      const percent = lessons.length ? Math.round((completedCount / lessons.length) * 100) : 0;
+      learningProgressFill.style.width = percent + '%';
+    }
+
+    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const TIMES = ['09:00-10:00', '10:00-11:00', '11:00-12:00', '01:00-02:00', '02:00-03:00'];
+
+    function slotKey(dayIndex, timeIndex) {
+      return `${dayIndex}-${timeIndex}`;
+    }
+
+    function loadTimetable() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      timetableOriginal = JSON.parse(JSON.stringify(user.timetable.slots || {}));
+      timetableBuffer = JSON.parse(JSON.stringify(user.timetable.slots || {}));
+      renderTimetableGrid();
+    }
+
+    function renderTimetableGrid() {
+      timetableGrid.innerHTML = '';
+
+      const emptyHeader = document.createElement('div');
+      emptyHeader.className = 'timetable-grid-header';
+      timetableGrid.appendChild(emptyHeader);
+      DAYS.forEach((day) => {
+        const div = document.createElement('div');
+        div.className = 'timetable-grid-header';
+        div.textContent = day;
+        timetableGrid.appendChild(div);
+      });
+
+      TIMES.forEach((time, tIndex) => {
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'timetable-grid-header timetable-time';
+        timeDiv.textContent = time;
+        timetableGrid.appendChild(timeDiv);
+
+        DAYS.forEach((_, dIndex) => {
+          const cell = document.createElement('div');
+          cell.className = 'timetable-cell';
+          const slotDiv = document.createElement('div');
+          slotDiv.className = 'timetable-slot';
+          const key = slotKey(dIndex, tIndex);
+          const slot = timetableBuffer[key];
+
+          if (slot) {
+            const card = document.createElement('div');
+            card.className = 'slot-card';
+            const title = document.createElement('div');
+            title.className = 'slot-title';
+            title.textContent = slot.subject;
+            const desc = document.createElement('div');
+            desc.className = 'slot-desc';
+            desc.textContent = slot.description || '';
+
+            const actions = document.createElement('div');
+            actions.className = 'slot-actions';
+            actions.innerHTML = '<span>✏️</span><span>🗑️</span>';
+
+            card.appendChild(title);
+            card.appendChild(desc);
+            card.appendChild(actions);
+            slotDiv.appendChild(card);
+          } else {
+            slotDiv.classList.add('empty');
+            slotDiv.textContent = 'Click to add';
+          }
+
+          slotDiv.addEventListener('click', () => {
+            timetableActiveCell = key;
+            const current = timetableBuffer[key];
+            timetableSubjectInput.value = current ? current.subject : '';
+            timetableDescriptionInput.value = current ? current.description : '';
+            timetableModal.classList.remove('hidden');
+          });
+
+          cell.appendChild(slotDiv);
+          timetableGrid.appendChild(cell);
+        });
+      });
+    }
+
+    function handleTimetableSave() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      user.timetable.slots = JSON.parse(JSON.stringify(timetableBuffer));
+      saveUser(phone, user);
+      loadTimetable();
+      showToast('Timetable saved.');
+    }
+
+    function handleTimetableCancel() {
+      timetableBuffer = JSON.parse(JSON.stringify(timetableOriginal));
+      renderTimetableGrid();
+      showToast('Changes reverted.');
+    }
+
+    function handleTimetableModalSave(e) {
+      e.preventDefault();
+      if (!timetableActiveCell) return;
+      const subject = timetableSubjectInput.value.trim();
+      const description = timetableDescriptionInput.value.trim();
+      if (!subject) {
+        showToast('Subject is required.');
+        return;
+      }
+      timetableBuffer[timetableActiveCell] = { subject, description };
+      timetableModal.classList.add('hidden');
+      renderTimetableGrid();
+    }
+
+    function handleTimetableDelete() {
+      if (!timetableActiveCell) return;
+      delete timetableBuffer[timetableActiveCell];
+      timetableModal.classList.add('hidden');
+      renderTimetableGrid();
+    }
+
+    function renderEvents() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const events = user.events || [];
+
+      const sorted = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      eventsList.innerHTML = '';
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let upcomingCount = 0;
+
+      sorted.forEach((ev) => {
+        if (ev.date >= todayStr) upcomingCount++;
+
+        const item = document.createElement('div');
+        item.className = 'event-item';
+        if (ev.date === todayStr) {
+          item.style.border = '1px solid rgba(124,77,255,0.4)';
+          item.style.background = 'rgba(124,77,255,0.06)';
+        }
+
+        const header = document.createElement('div');
+        header.className = 'event-header';
+
+        const name = document.createElement('div');
+        name.className = 'event-name';
+        name.textContent = ev.name;
+
+        const badge = document.createElement('span');
+        badge.className = 'event-meta';
+        badge.textContent = `${ev.date} • ${ev.time || ''}`;
+
+        header.appendChild(name);
+        header.appendChild(badge);
+
+        const desc = document.createElement('div');
+        desc.className = 'event-meta';
+        desc.textContent = ev.description || '';
+
+        const actions = document.createElement('div');
+        actions.className = 'event-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => {
+          eventNameInput.value = ev.name;
+          eventDateInput.value = ev.date;
+          eventTimeInput.value = ev.time;
+          eventDescriptionInput.value = ev.description;
+          eventEditIndexInput.value = String(events.indexOf(ev));
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', () => {
+          const idx = events.indexOf(ev);
+          if (idx > -1) {
+            events.splice(idx, 1);
+            user.events = events;
+            saveUser(phone, user);
+            renderEvents();
+            updateAllProgressAndStats();
+            showToast('Event deleted.');
+          }
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(header);
+        item.appendChild(desc);
+        item.appendChild(actions);
+        eventsList.appendChild(item);
+      });
+
+      statUpcomingEvents.textContent = upcomingCount;
+    }
+
+    function handleEventSave(e) {
+      e.preventDefault();
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const events = user.events || [];
+
+      const name = eventNameInput.value.trim();
+      const date = eventDateInput.value;
+      const time = eventTimeInput.value;
+      const description = eventDescriptionInput.value.trim();
+
+      if (!name || !date) {
+        showToast('Event name and date are required.');
+        return;
+      }
+
+      const editIndex = eventEditIndexInput.value;
+      if (editIndex !== '') {
+        const idx = parseInt(editIndex, 10);
+        if (!isNaN(idx) && events[idx]) {
+          events[idx] = { name, date, time, description, createdAt: events[idx].createdAt };
+          showToast('Event updated.');
+        }
+      } else {
+        events.push({ name, date, time, description, createdAt: new Date().toISOString() });
+        showToast('Event created.');
+      }
+
+      user.events = events;
+      saveUser(phone, user);
+      eventEditIndexInput.value = '';
+      eventsForm.reset();
+      renderEvents();
+      updateAllProgressAndStats();
+    }
+
+    function renderNotes() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const notes = user.notes || [];
+
+      notesList.innerHTML = '';
+      notes.forEach((note, index) => {
+        const item = document.createElement('div');
+        item.className = 'note-item';
+
+        const title = document.createElement('div');
+        title.textContent = note.title;
+        title.style.fontWeight = '600';
+
+        const meta = document.createElement('div');
+        meta.className = 'note-meta';
+        meta.textContent = `${note.type} • ${new Date(note.createdAt).toLocaleString()}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'note-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.textContent = 'View';
+        viewBtn.addEventListener('click', () => {
+          if (note.type === 'PDF' && note.dataUrl) {
+            window.open(note.dataUrl, '_blank');
+          } else if (note.type === 'Text') {
+            alert(note.content || '');
+          }
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', () => {
+          if (!confirm('Delete this note?')) return;
+          notes.splice(index, 1);
+          user.notes = notes;
+          saveUser(phone, user);
+          renderNotes();
+          showToast('Note deleted.');
+        });
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(title);
+        item.appendChild(meta);
+        item.appendChild(actions);
+
+        notesList.appendChild(item);
+      });
+    }
+
+    function handleNoteSave(e) {
+      e.preventDefault();
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const notes = user.notes || [];
+
+      const title = noteTitleInput.value.trim();
+      const content = noteContentInput.value.trim();
+      const file = noteFileInput.files[0];
+
+      if (!title) {
+        showToast('Title is required.');
+        return;
+      }
+
+      if (!content && !file) {
+        showToast('Add a PDF file or text content.');
+        return;
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          notes.push({
+            title,
+            type: 'PDF',
+            dataUrl: reader.result,
+            content: '',
+            createdAt: new Date().toISOString()
+          });
+          user.notes = notes;
+          saveUser(phone, user);
+          renderNotes();
+          notesForm.reset();
+          showToast('PDF note saved.');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        notes.push({
+          title,
+          type: 'Text',
+          dataUrl: '',
+          content,
+          createdAt: new Date().toISOString()
+        });
+        user.notes = notes;
+        saveUser(phone, user);
+        renderNotes();
+        notesForm.reset();
+        showToast('Text note saved.');
+      }
+    }
+
+    function renderCertificates() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const certificates = user.certificates || [];
+
+      certificatesList.innerHTML = '';
+      certificates.forEach((cert, index) => {
+        const item = document.createElement('div');
+        item.className = 'certificate-item';
+
+        const top = document.createElement('div');
+        top.className = 'certificate-top';
+
+        const name = document.createElement('div');
+        name.className = 'certificate-name';
+        name.textContent = cert.name;
+
+        const icon = document.createElement('span');
+        icon.textContent = cert.type.toUpperCase();
+        icon.className = 'certificate-meta';
+
+        top.appendChild(name);
+        top.appendChild(icon);
+
+        const meta = document.createElement('div');
+        meta.className = 'certificate-meta';
+        meta.textContent = `Uploaded on ${new Date(cert.createdAt).toLocaleString()}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'certificate-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.textContent = 'View';
+        viewBtn.addEventListener('click', () => {
+          if (cert.dataUrl) window.open(cert.dataUrl, '_blank');
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', () => {
+          if (!confirm('Delete this certificate?')) return;
+          certificates.splice(index, 1);
+          user.certificates = certificates;
+          saveUser(phone, user);
+          renderCertificates();
+          updateAllProgressAndStats();
+          showToast('Certificate deleted.');
+        });
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(top);
+        item.appendChild(meta);
+        item.appendChild(actions);
+        certificatesList.appendChild(item);
+      });
+
+      statCertificates.textContent = certificates.length;
+    }
+
+    function handleCertificateUpload(e) {
+      e.preventDefault();
+      const file = certificateFileInput.files[0];
+      const name = certificateNameInput.value.trim();
+      if (!file || !name) {
+        showToast('Certificate name and file are required.');
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('File must be 10MB or less.');
+        return;
+      }
+
+      const ext = file.name.split('.').pop().toLowerCase();
+      const allowed = ['pdf', 'png', 'jpg', 'jpeg', 'doc', 'docx'];
+      if (!allowed.includes(ext)) {
+        showToast('Unsupported file type.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const phone = getCurrentUserPhone();
+        const user = getUser(phone);
+        const certificates = user.certificates || [];
+        certificates.push({
+          name,
+          type: ext,
+          dataUrl: reader.result,
+          createdAt: new Date().toISOString()
+        });
+        user.certificates = certificates;
+        saveUser(phone, user);
+        certificatesForm.reset();
+        renderCertificates();
+        updateAllProgressAndStats();
+        showToast('Certificate uploaded.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function calculateLearningStats() {
+      const phone = getCurrentUserPhone();
+      const user = getUser(phone);
+      const subjects = user.learning.subjects;
+      let totalLessons = 0;
+      let completedLessons = 0;
+      const subjectPercents = {};
+
+      SUBJECTS.forEach((sub) => {
+        const lessons = subjects[sub] || [];
+        let subTotal = lessons.length;
+        let subCompleted = lessons.filter((l) => l.completed).length;
+        totalLessons += subTotal;
+        completedLessons += subCompleted;
+        subjectPercents[sub] = subTotal ? Math.round((subCompleted / subTotal) * 100) : 0;
+      });
+
+      const overallPercent = totalLessons ? Math.round((completedLessons / totalLessons) * 100) : 0;
+
+      return { totalLessons, completedLessons, overallPercent, subjectPercents };
+    }
+
+    function updateAllProgressAndStats() {
+      const phone = getCurrentUserPhone();
+      if (!phone) return;
+      const { totalLessons, completedLessons, overallPercent, subjectPercents } =
+        calculateLearningStats();
+
+      overallProgressFill.style.width = overallPercent + '%';
+      overallProgressText.textContent = `${overallPercent}% completed`;
+
+      profileProgressFill.style.width = overallPercent + '%';
+      profileProgressText.textContent = `${overallPercent}% overall`;
+
+      statCompletedLessons.textContent = completedLessons;
+
+      chartHTML.style.width = subjectPercents['HTML'] + '%';
+      chartC.style.width = subjectPercents['C'] + '%';
+      chartCPP.style.width = subjectPercents['C++'] + '%';
+      chartJava.style.width = subjectPercents['Java'] + '%';
+      chartPython.style.width = subjectPercents['Python'] + '%';
+
+      miniProgressHTML.style.width = subjectPercents['HTML'] + '%';
+      miniProgressHTMLText.textContent = `${subjectPercents['HTML']}% Complete`;
+      miniProgressC.style.width = subjectPercents['C'] + '%';
+      miniProgressCText.textContent = `${subjectPercents['C']}% Complete`;
+      miniProgressPython.style.width = subjectPercents['Python'] + '%`;
+      miniProgressPythonText.textContent = `${subjectPercents['Python']}% Complete`;
+    }
+
+    function handleGlobalSearch() {
+      const query = globalSearchInput.value.toLowerCase();
+      if (!query) return;
+      if (SUBJECTS.map((s) => s.toLowerCase()).includes(query)) {
+        setActiveNav('learning');
+        const target = SUBJECTS.find((s) => s.toLowerCase() === query);
+        loadLearningSubject(target);
+      }
+    }
+
+    (async function seedDemoUser() {
+      const data = getAppData();
+      const phone = '9999999999';
+      if (!data.users[phone]) {
+        ensureUserStructure(phone);
+        const user = getUser(phone);
+        user.auth.email = 'demo@studyhub.com';
+        user.auth.passwordHash = await hashPassword('demo123');
+        user.profile.name = 'Demo Student';
+        user.profile.email = 'demo@studyhub.com';
+        user.profile.course = 'B.Tech CSE';
+        saveUser(phone, user);
+      }
+    })();
+
+    loginTab.addEventListener('click', () => {
+      loginTab.classList.add('active');
+      signupTab.classList.remove('active');
+      loginFormWrapper.classList.add('active');
+      signupFormWrapper.classList.remove('active');
+    });
+
+    signupTab.addEventListener('click', () => {
+      signupTab.classList.add('active');
+      loginTab.classList.remove('active');
+      signupFormWrapper.classList.add('active');
+      loginFormWrapper.classList.remove('active');
+    });
+
+    signupForm.addEventListener('submit', handleSignup);
+    loginForm.addEventListener('submit', handleLogin);
+
+    getStartedBtn.addEventListener('click', () => {
+      document.getElementById('authSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    heroStartLearning.addEventListener('click', () => {
+      setActiveNav('learning');
+    });
+
+    colorBlindToggle.addEventListener('click', toggleColorBlindMode);
+
+    logoutBtn.addEventListener('click', handleLogout);
+
+    navItems.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sectionKey = btn.getAttribute('data-section');
+        setActiveNav(sectionKey);
+      });
+    });
+
+    profileForm.addEventListener('submit', handleProfileSave);
+    profileAvatarInput.addEventListener('change', handleAvatarUpload);
+
+    learningTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const subject = tab.getAttribute('data-subject');
+        loadLearningSubject(subject);
+        updateAllProgressAndStats();
+      });
+    });
+
+    continueCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const subject = card.getAttribute('data-subject');
+        setActiveNav('learning');
+        loadLearningSubject(subject);
+      });
+    });
+
+    timetableSaveBtn.addEventListener('click', handleTimetableSave);
+    timetableCancelBtn.addEventListener('click', handleTimetableCancel);
+    timetableModalForm.addEventListener('submit', handleTimetableModalSave);
+    timetableDeleteBtn.addEventListener('click', handleTimetableDelete);
+    timetableCloseBtn.addEventListener('click', () => {
+      timetableModal.classList.add('hidden');
+    });
+
+    eventsForm.addEventListener('submit', handleEventSave);
+
+    notesForm.addEventListener('submit', handleNoteSave);
+
+    certificatesForm.addEventListener('submit', handleCertificateUpload);
+
+    globalSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleGlobalSearch();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const data = getAppData();
+      if (!data.currentUserPhone && data.settings && data.settings.globalColorBlindMode) {
+        applyColorBlindModeToBody(true);
+      }
+
+      const currentPhone = getCurrentUserPhone();
+      if (currentPhone) {
+        ensureUserStructure(currentPhone);
+        enterDashboard();
+      } else {
+        LANDING.classList.remove('hidden');
+        DASHBOARD.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
